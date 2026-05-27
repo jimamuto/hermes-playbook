@@ -1,0 +1,81 @@
+#!/bin/bash
+# Auto-organize Downloads folder by file extension
+
+DOWNLOADS="/mnt/c/Users/onyan/Downloads"
+LOG="$HOME/.local/share/organize-downloads.log"
+
+mkdir -p "$HOME/.local/share" 2>/dev/null || true
+mkdir -p "$DOWNLOADS/pdf"
+mkdir -p "$DOWNLOADS/videos"
+mkdir -p "$DOWNLOADS/jpg_png"
+mkdir -p "$DOWNLOADS/docx"
+mkdir -p "$DOWNLOADS/archives"
+mkdir -p "$DOWNLOADS/audio"
+mkdir -p "$DOWNLOADS/txt"
+mkdir -p "$DOWNLOADS/markdown"
+mkdir -p "$DOWNLOADS/uml"
+mkdir -p "$DOWNLOADS/exe"
+mkdir -p "$DOWNLOADS/installers"
+mkdir -p "$DOWNLOADS/excel"
+mkdir -p "$DOWNLOADS/power_point"
+
+log_msg() {
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] $1" >> "$LOG"
+}
+
+# PDFs
+for f in "$DOWNLOADS"/*.pdf; do
+    [ -f "$f" ] && mv -n "$f" "$DOWNLOADS/pdf/" && log_msg "Moved pdf: $(basename "$f")"
+done
+
+# Videos
+for f in "$DOWNLOADS"/*.mp4 "$DOWNLOADS"/*.mkv "$DOWNLOADS"/*.avi "$DOWNLOADS"/*.mov; do
+    [ -f "$f" ] && mv -n "$f" "$DOWNLOADS/videos/" && log_msg "Moved video: $(basename "$f")"
+done
+
+# Images
+for f in "$DOWNLOADS"/*.png "$DOWNLOADS"/*.jpg "$DOWNLOADS"/*.jpeg "$DOWNLOADS"/*.gif "$DOWNLOADS"/*.webp "$DOWNLOADS"/*.svg "$DOWNLOADS"/*.bmp; do
+    [ -f "$f" ] && mv -n "$f" "$DOWNLOADS/jpg_png/" && log_msg "Moved image: $(basename "$f")"
+done
+
+# Documents
+for f in "$DOWNLOADS"/*.docx "$DOWNLOADS"/*.doc; do
+    [ -f "$f" ] && mv -n "$f" "$DOWNLOADS/docx/" && log_msg "Moved docx: $(basename "$f")"
+done
+
+# Excel
+for f in "$DOWNLOADS"/*.xlsx "$DOWNLOADS"/*.xls "$DOWNLOADS"/*.csv; do
+    [ -f "$f" ] && mv -n "$f" "$DOWNLOADS/excel/" && log_msg "Moved excel: $(basename "$f")"
+done
+
+# PowerPoint
+for f in "$DOWNLOADS"/*.pptx "$DOWNLOADS"/*.ppt; do
+    [ -f "$f" ] && mv -n "$f" "$DOWNLOADS/power_point/" && log_msg "Moved pptx: $(basename "$f")"
+done
+
+# UML / Diagrams
+for f in "$DOWNLOADS"/*.drawio "$DOWNLOADS"/*.vsdx "$DOWNLOADS"/*.mdj; do
+    [ -f "$f" ] && mv -n "$f" "$DOWNLOADS/uml/" && log_msg "Moved uml: $(basename "$f")"
+done
+
+# Archives
+for f in "$DOWNLOADS"/*.zip "$DOWNLOADS"/*.rar "$DOWNLOADS"/*.7z "$DOWNLOADS"/*.tar "$DOWNLOADS"/*.gz "$DOWNLOADS"/*.bz2; do
+    [ -f "$f" ] && mv -n "$f" "$DOWNLOADS/archives/" && log_msg "Moved archive: $(basename "$f")"
+done
+
+# Audio
+for f in "$DOWNLOADS"/*.mp3 "$DOWNLOADS"/*.wav "$DOWNLOADS"/*.flac "$DOWNLOADS"/*.aac "$DOWNLOADS"/*.ogg; do
+    [ -f "$f" ] && mv -n "$f" "$DOWNLOADS/audio/" && log_msg "Moved audio: $(basename "$f")"
+done
+
+# Text
+for f in "$DOWNLOADS"/*.txt "$DOWNLOADS"/*.md "$DOWNLOADS"/*.log; do
+    [ -f "$f" ] && mv -n "$f" "$DOWNLOADS/txt/" && log_msg "Moved text: $(basename "$f")"
+done
+
+# EXEs
+for f in "$DOWNLOADS"/*.exe "$DOWNLOADS"/*.msi; do
+    [ -f "$f" ] && mv -n "$f" "$DOWNLOADS/exe/" && log_msg "Moved exe: $(basename "$f")"
+done
+
+log_msg "Organization complete."
